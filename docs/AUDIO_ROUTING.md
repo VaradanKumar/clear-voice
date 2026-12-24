@@ -40,6 +40,7 @@ Implemented in the native engine:
 - Live CLI endpoint listing and run-status telemetry
 - 44.1 kHz-to-48 kHz resampler coverage
 - Capture/render device-invalidation recovery counters
+- Stereo rendering initializes every device channel; unused channels are explicitly silent
 
 Still required for full Milestone 4 sign-off:
 
@@ -47,4 +48,11 @@ Still required for full Milestone 4 sign-off:
 - Physical hot-plug and endpoint-loss recovery
 - Two-hour drift, latency, and stability benchmarks
 - Capture-to-render lip-sync validation
-- Automatic restore of the original default endpoint
+
+Initial hardware evidence: a 10-second controlled-tone run on the active Realtek endpoint
+reported 48 kHz capture/render, zero overruns, and two underruns. The router's estimated
+latency varied from about 199 to 220 ms, well above the architecture target of 25–35 ms.
+This smoke run is not a stability or lip-sync sign-off. Only one active render endpoint was
+available, so cross-device and hot-plug validation remain outstanding. The router does not
+change Windows default endpoints; default-device save/restore belongs to the Milestone 6
+controller/service.

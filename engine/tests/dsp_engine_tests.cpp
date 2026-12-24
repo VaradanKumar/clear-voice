@@ -1,5 +1,6 @@
 #include "clearvoice/deepfilter_sidechain.h"
 #include "clearvoice/dsp_engine.h"
+#include "clearvoice/audio_format.h"
 #include "clearvoice/resampler.h"
 #include "clearvoice/ring_buffer.h"
 #include "clearvoice/wasapi_router.h"
@@ -44,6 +45,26 @@ int main() {
     assert(ring.readable() == 5);
     assert(ring_output[0].left == 0.0F);
     assert(ring_output[2].left == 2.0F);
+
+    const std::array<StereoFrame, 2> stereo_frames{{{0.5F, -0.5F}, {1.0F, -1.0F}}};
+    std::array<float, 8> multichannel_float;
+    multichannel_float.fill(1.0F);
+    clearvoice::write_stereo_interleaved(
+        std::span<const StereoFrame>(stereo_frames),
+        std::span<float>(multichannel_float),
+        4);
+    assert(multichannel_float[0] == 0.5F && multichannel_float[1] == -0.5F);
+    assert(multichannel_float[2] == 0.0F && multichannel_float[3] == 0.0F);
+    assert(multichannel_float[4] == 1.0F && multichannel_float[5] == -1.0F);
+    assert(multichannel_float[6] == 0.0F && multichannel_float[7] == 0.0F);
+
+    std::array<std::int16_t, 4> stereo_pcm16{};
+    clearvoice::write_stereo_interleaved(
+        std::span<const StereoFrame>(stereo_frames),
+        std::span<std::int16_t>(stereo_pcm16),
+        2);
+    assert(stereo_pcm16[0] == 16383 && stereo_pcm16[1] == -16383);
+    assert(stereo_pcm16[2] == 32767 && stereo_pcm16[3] == -32767);
 
     clearvoice::PiDriftController drift(2400.0F, 0.00004F, 0.000001F);
     const float overfull_ratio = drift.update(3000);

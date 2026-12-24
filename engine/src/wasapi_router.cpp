@@ -1,4 +1,5 @@
 #include "clearvoice/wasapi_router.h"
+#include "clearvoice/audio_format.h"
 #include "clearvoice/resampler.h"
 
 #ifdef _WIN32
@@ -225,6 +226,9 @@ bool WasapiRouter::start(ListeningMode mode,
                          CaptureSourceMode source_mode,
                          const std::wstring& capture_device_id) {
     if (running_.load(std::memory_order_acquire)) return true;
+    if (capture_worker_.joinable() || render_worker_.joinable()) {
+        stop();
+    }
     stop_requested_.store(false, std::memory_order_release);
     listening_mode_.store(static_cast<int>(mode), std::memory_order_relaxed);
     source_mode_ = source_mode;
@@ -298,6 +302,8 @@ void WasapiRouter::run_capture() {
     ComScope com;
     if (!com.ok()) {
         set_last_error("Capture thread COM initialization failed");
+        stop_requested_.store(true, std::memory_order_release);
+        running_.store(false, std::memory_order_release);
         return;
     }
 
@@ -437,6 +443,8 @@ void WasapiRouter::run_render() {
     ComScope com;
     if (!com.ok()) {
         set_last_error("Render thread COM initialization failed");
+        stop_requested_.store(true, std::memory_order_release);
+        running_.store(false, std::memory_order_release);
         return;
     }
 
@@ -487,6 +495,9 @@ void WasapiRouter::run_render() {
             const SampleFormatKind fmt_kind = detect_sample_format(mix_format);
             if (fmt_kind == SampleFormatKind::Unsupported) {
                 throw std::runtime_error("Unsupported render mix format");
+            }
+            if (mix_format->nChannels == 0) {
+                throw std::runtime_error("Render mix format has no channels");
             }
 
             // Preallocate all audio-thread buffers before Start() (zero allocations in callback loop)
@@ -584,32 +595,22 @@ void WasapiRouter::run_render() {
                 com_check(render->GetBuffer(frames_needed, &data), "render get buffer");
                 if (fmt_kind == SampleFormatKind::Float32) {
                     float* samples = reinterpret_cast<float*>(data);
-                    for (UINT32 i = 0; i < frames_needed; ++i) {
-                        samples[i * mix_format->nChannels] = std::clamp(processed_output[i].left, -1.0F, 1.0F);
-                        if (mix_format->nChannels > 1) {
-                            samples[i * mix_format->nChannels + 1] = std::clamp(processed_output[i].right, -1.0F, 1.0F);
-                        }
-                    }
+                    const std::size_t sample_count =
+                        static_cast<std::size_t>(frames_needed) * mix_format->nChannels;
+                    write_stereo_interleaved(
+                        out_span, std::span<float>(samples, sample_count), mix_format->nChannels);
                 } else if (fmt_kind == SampleFormatKind::Pcm16) {
                     std::int16_t* samples = reinterpret_cast<std::int16_t*>(data);
-                    for (UINT32 i = 0; i < frames_needed; ++i) {
-                        samples[i * mix_format->nChannels] =
-                            static_cast<std::int16_t>(std::clamp(processed_output[i].left, -1.0F, 1.0F) * 32767.0F);
-                        if (mix_format->nChannels > 1) {
-                            samples[i * mix_format->nChannels + 1] =
-                                static_cast<std::int16_t>(std::clamp(processed_output[i].right, -1.0F, 1.0F) * 32767.0F);
-                        }
-                    }
+                    const std::size_t sample_count =
+                        static_cast<std::size_t>(frames_needed) * mix_format->nChannels;
+                    write_stereo_interleaved(
+                        out_span, std::span<std::int16_t>(samples, sample_count), mix_format->nChannels);
                 } else {
                     std::int32_t* samples = reinterpret_cast<std::int32_t*>(data);
-                    for (UINT32 i = 0; i < frames_needed; ++i) {
-                        samples[i * mix_format->nChannels] =
-                            static_cast<std::int32_t>(std::clamp(processed_output[i].left, -1.0F, 1.0F) * 2147483647.0F);
-                        if (mix_format->nChannels > 1) {
-                            samples[i * mix_format->nChannels + 1] =
-                                static_cast<std::int32_t>(std::clamp(processed_output[i].right, -1.0F, 1.0F) * 2147483647.0F);
-                        }
-                    }
+                    const std::size_t sample_count =
+                        static_cast<std::size_t>(frames_needed) * mix_format->nChannels;
+                    write_stereo_interleaved(
+                        out_span, std::span<std::int32_t>(samples, sample_count), mix_format->nChannels);
                 }
                 render->ReleaseBuffer(frames_needed, 0);
             }

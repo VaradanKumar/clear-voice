@@ -19,13 +19,14 @@ To avoid rewriting C++ DSP code after evaluating AI models—and to keep sound q
    - The native ONNX Runtime worker remains model-gated until native CPU and provenance benchmarks pass.
 5. **Milestone 4 — Real-Time WASAPI & Drift Compensation**
    - User-mode WASAPI capture/render, loopback/tone sources, ring buffering, MMCSS scheduling, adaptive resampling, and recovery counters are implemented.
-   - **Status: implementation complete; hardware sign-off remains.** Finish hot-plug, crash recovery, lip-sync, and two-hour stability validation before introducing any kernel driver.
+   - **Status: implementation complete; hardware sign-off remains.** A 10-second Realtek tone check showed about 199–220 ms estimated latency (target: 25–35 ms) and two underruns. Resolve latency and complete hot-plug, lip-sync, and two-hour stability validation before sign-off.
 6. **Milestone 5 — Virtual Audio Driver (`driver/`)**
    - Implement the pure-transport WaveRT paired playback/capture driver (MS-PL SYSVAD studied as reference only—never copied directly without license clearance). Keep all DSP/AI in user mode. Never auto-install or enable test-signing without explicit approval.
    - **Status: not complete.** Original KMDF lifecycle and INF scaffold compile as an unsigned x64 package, and Inf2Cat signability/catalog generation pass. Full PortCls/WaveRT paired endpoints, signed release, installation, and hardware validation remain.
 7. **Milestone 6 — Headless Engine Service + C# WPF Controller & Tray (`app/`)**
    - Connect the standalone C++20 engine service to the C# WPF UI via a Named Pipe + shared telemetry struct.
    - Include a **global bypass hotkey + quick system-tray toggle** so users can disable ClearVoice in one click when switching to music or competitive games.
+   - If the controller changes the Windows default playback device, save and restore the user's previous choice on bypass, shutdown, and recovery.
    - Optionally provide a local-file / player-bridge mode so testers can evaluate alpha builds without waiting for production kernel signing.
 8. **Milestone 7 — Product Testing**
    - Multi-device validation (Realtek speakers, USB DAC, Bluetooth, HDMI), real video A/V lip-sync checks, 2+ hour drift/stability tests, and device-disconnect recovery.
