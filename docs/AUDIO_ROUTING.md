@@ -34,11 +34,17 @@ Implemented in the native engine:
 - MMCSS “Pro Audio” worker scheduling
 - Runtime listening-mode updates
 - Ring-fill PI drift-controller primitive
+- Allocation-free WASAPI worker scratch buffers
+- Controlled-tone, capture-device, and loopback-device routing modes
+- Explicit render-device and capture-device selection
+- Live CLI endpoint listing and run-status telemetry
+- 44.1 kHz-to-48 kHz resampler coverage
+- Capture/render device-invalidation recovery counters
 
 Still required for full Milestone 4 sign-off:
 
 - A hardware-backed capture-to-render stability run
-- Adaptive resampling connected to the PI controller
 - Physical hot-plug and endpoint-loss recovery
 - Two-hour drift, latency, and stability benchmarks
+- Capture-to-render lip-sync validation
 - Automatic restore of the original default endpoint

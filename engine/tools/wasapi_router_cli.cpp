@@ -31,6 +31,7 @@ int main(int argc, char** argv) {
     clearvoice::ListeningMode mode = clearvoice::ListeningMode::SmartBalance;
     clearvoice::CaptureSourceMode source = clearvoice::CaptureSourceMode::ControlledTestTone;
     int render_index = -1;
+    int capture_index = -1;
 
     for (int i = 1; i < argc; ++i) {
         const std::string arg = argv[i];
@@ -44,6 +45,8 @@ int main(int argc, char** argv) {
             source = parse_source(argv[++i]);
         } else if (arg == "--render-index" && i + 1 < argc) {
             render_index = std::atoi(argv[++i]);
+        } else if (arg == "--capture-index" && i + 1 < argc) {
+            capture_index = std::atoi(argv[++i]);
         }
     }
 
@@ -70,8 +73,24 @@ int main(int argc, char** argv) {
         std::cerr << "Invalid --render-index; use --list to view endpoints.\n";
         return 1;
     }
+    const bool capture_index_is_loopback_endpoint =
+        source == clearvoice::CaptureSourceMode::LoopbackDevice;
+    const int capture_endpoint_count =
+        capture_index_is_loopback_endpoint
+            ? static_cast<int>(renders.size())
+            : static_cast<int>(captures.size());
+    if (capture_index >= capture_endpoint_count) {
+        std::cerr << "Invalid --capture-index; use --list to view endpoints.\n";
+        return 1;
+    }
     const std::wstring render_id = render_index >= 0 ? renders[static_cast<std::size_t>(render_index)].id : L"";
-    if (!router.start(mode, render_id, source, {})) {
+    const std::wstring capture_id =
+        capture_index >= 0
+            ? (capture_index_is_loopback_endpoint
+                   ? renders[static_cast<std::size_t>(capture_index)].id
+                   : captures[static_cast<std::size_t>(capture_index)].id)
+            : L"";
+    if (!router.start(mode, render_id, source, capture_id)) {
         std::cerr << "Failed to start WASAPI router: " << router.last_error() << "\n";
         return 1;
     }

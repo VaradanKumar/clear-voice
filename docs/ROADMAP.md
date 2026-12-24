@@ -18,7 +18,8 @@ To avoid rewriting C++ DSP code after evaluating AI models—and to keep sound q
    - Native dialogue enhancement, adaptive attenuation, loudness gain, true-peak control, and fallback sidechain processing are implemented.
    - The native ONNX Runtime worker remains model-gated until native CPU and provenance benchmarks pass.
 5. **Milestone 4 — Real-Time WASAPI & Drift Compensation**
-   - Verify event-driven shared-mode WASAPI capture/render, MMCSS scheduling, SPSC lock-free ring buffers, PI-controlled adaptive drift resampling, and crash/hot-plug recovery using a user-mode source before introducing any kernel driver.
+   - User-mode WASAPI capture/render, loopback/tone sources, ring buffering, MMCSS scheduling, adaptive resampling, and recovery counters are implemented.
+   - **Status: implementation complete; hardware sign-off remains.** Finish hot-plug, crash recovery, lip-sync, and two-hour stability validation before introducing any kernel driver.
 6. **Milestone 5 — Virtual Audio Driver (`driver/`)**
    - Implement the pure-transport WaveRT paired playback/capture driver (MS-PL SYSVAD studied as reference only—never copied directly without license clearance). Keep all DSP/AI in user mode. Never auto-install or enable test-signing without explicit approval.
    - **Status: not complete.** Original KMDF lifecycle and INF scaffold compile as an unsigned x64 package, and Inf2Cat signability/catalog generation pass. Full PortCls/WaveRT paired endpoints, signed release, installation, and hardware validation remain.
