@@ -1,0 +1,36 @@
+{
+  "clips": [
+    {
+      "id": "biscuit_00_15",
+      "title": "Biscuit — 00:00–00:15",
+      "category": "real_soundtrack_excerpt",
+      "wav": "real_audio_clips/biscuit_00_15.wav",
+      "source_url": "https://www.thestudio.io/freevideos/",
+      "license": "CC BY 4.0 — Biscuit by The Studio (thestudio.io)"
+    },
+    {
+      "id": "biscuit_15_30",
+      "title": "Biscuit — 00:15–00:30",
+      "category": "real_soundtrack_excerpt",
+      "wav": "real_audio_clips/biscuit_15_30.wav",
+      "source_url": "https://www.thestudio.io/freevideos/",
+      "license": "CC BY 4.0 — Biscuit by The Studio (thestudio.io)"
+    },
+    {
+      "id": "biscuit_30_45",
+      "title": "Biscuit — 00:30–00:45",
+      "category": "real_soundtrack_excerpt",
+      "wav": "real_audio_clips/biscuit_30_45.wav",
+      "source_url": "https://www.thestudio.io/freevideos/",
+      "license": "CC BY 4.0 — Biscuit by The Studio (thestudio.io)"
+    },
+    {
+      "id": "biscuit_45_60",
+      "title": "Biscuit — 00:45–01:00",
+      "category": "real_soundtrack_excerpt",
+      "wav": "real_audio_clips/biscuit_45_60.wav",
+      "source_url": "https://www.thestudio.io/freevideos/",
+      "license": "CC BY 4.0 — Biscuit by The Studio (thestudio.io)"
+    }
+  ]
+}

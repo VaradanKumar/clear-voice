@@ -1,0 +1,20 @@
+{
+  "clips": [
+    {
+      "id": "quiet_dialogue_music",
+      "title": "Quiet dialogue under music",
+      "category": "dialogue_under_music",
+      "wav": "your_clips/quiet_dialogue_music.wav",
+      "source_url": "https://example.org/source-page",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "action_overlap",
+      "title": "Dialogue during action",
+      "category": "dialogue_under_action",
+      "wav": "your_clips/action_overlap.wav",
+      "source_url": "https://example.org/source-page",
+      "license": "CC BY 4.0"
+    }
+  ]
+}

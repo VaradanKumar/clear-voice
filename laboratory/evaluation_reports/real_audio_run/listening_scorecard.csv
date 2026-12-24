@@ -1,0 +1,5 @@
+listener_id,clip_id,category,versions,preferred_version,intelligibility_version,naturalness_version,artifact_severity_0_to_3,artifacts_heard,comments
+objective_machine_audit,biscuit_00_15,real_soundtrack_excerpt,A/B/C,,,,"","","No clipping; objective LUFS -16.11/-16.33/-17.56 and true peak -1.00/-1.00/-3.25 dBTP for A/B/C. Human preference, intelligibility, and artifact judgments remain pending."
+objective_machine_audit,biscuit_15_30,real_soundtrack_excerpt,A/B/C,,,,"","","No clipping; objective LUFS -15.86/-15.27/-17.48 and true peak -1.00/-1.00/-3.46 dBTP for A/B/C. Human preference, intelligibility, and artifact judgments remain pending."
+objective_machine_audit,biscuit_30_45,real_soundtrack_excerpt,A/B/C,,,,"","","No clipping; objective LUFS -14.89/-17.39/-14.52 and true peak -1.00/-3.53/-1.00 dBTP for A/B/C. Human preference, intelligibility, and artifact judgments remain pending."
+objective_machine_audit,biscuit_45_60,real_soundtrack_excerpt,A/B/C,,,,"","","No clipping; objective LUFS -16.27/-15.46/-15.89 and true peak -1.84/-2.67/-1.00 dBTP for A/B/C. Human preference, intelligibility, and artifact judgments remain pending."

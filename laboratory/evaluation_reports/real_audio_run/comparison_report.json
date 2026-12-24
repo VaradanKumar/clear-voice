@@ -1,0 +1,175 @@
+{
+  "purpose": "Objective telemetry only; it does not prove dialogue intelligibility.",
+  "separator_id": "dsp_baseline",
+  "strength": 1.0,
+  "clips": [
+    {
+      "id": "biscuit_00_15",
+      "title": "Biscuit \u2014 00:00\u201300:15",
+      "category": "real_soundtrack_excerpt",
+      "source_url": "https://www.thestudio.io/freevideos/",
+      "license": "CC BY 4.0 \u2014 Biscuit by The Studio (thestudio.io)",
+      "duration_sec": 15.069,
+      "versions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "objective_metrics": {
+        "A": {
+          "integrated_lufs": -16.11,
+          "true_peak_dbtp": -1.0,
+          "loudness_range_lu": 5.42,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 5.1367,
+          "realtime_factor": 0.3409
+        },
+        "B": {
+          "integrated_lufs": -16.33,
+          "true_peak_dbtp": -1.0,
+          "loudness_range_lu": 5.5,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 5.5339,
+          "realtime_factor": 0.3672
+        },
+        "C": {
+          "integrated_lufs": -17.56,
+          "true_peak_dbtp": -3.25,
+          "loudness_range_lu": 6.67,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 2.1145,
+          "realtime_factor": 0.1403
+        }
+      }
+    },
+    {
+      "id": "biscuit_15_30",
+      "title": "Biscuit \u2014 00:15\u201300:30",
+      "category": "real_soundtrack_excerpt",
+      "source_url": "https://www.thestudio.io/freevideos/",
+      "license": "CC BY 4.0 \u2014 Biscuit by The Studio (thestudio.io)",
+      "duration_sec": 15.069,
+      "versions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "objective_metrics": {
+        "A": {
+          "integrated_lufs": -15.86,
+          "true_peak_dbtp": -1.0,
+          "loudness_range_lu": 14.91,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 4.6309,
+          "realtime_factor": 0.3073
+        },
+        "B": {
+          "integrated_lufs": -15.27,
+          "true_peak_dbtp": -1.0,
+          "loudness_range_lu": 14.84,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 2.684,
+          "realtime_factor": 0.1781
+        },
+        "C": {
+          "integrated_lufs": -17.48,
+          "true_peak_dbtp": -3.46,
+          "loudness_range_lu": 20.3,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 2.0661,
+          "realtime_factor": 0.1371
+        }
+      }
+    },
+    {
+      "id": "biscuit_30_45",
+      "title": "Biscuit \u2014 00:30\u201300:45",
+      "category": "real_soundtrack_excerpt",
+      "source_url": "https://www.thestudio.io/freevideos/",
+      "license": "CC BY 4.0 \u2014 Biscuit by The Studio (thestudio.io)",
+      "duration_sec": 15.139,
+      "versions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "objective_metrics": {
+        "A": {
+          "integrated_lufs": -14.89,
+          "true_peak_dbtp": -1.0,
+          "loudness_range_lu": 4.2,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 2.6385,
+          "realtime_factor": 0.1743
+        },
+        "B": {
+          "integrated_lufs": -17.39,
+          "true_peak_dbtp": -3.53,
+          "loudness_range_lu": 5.78,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 1.1609,
+          "realtime_factor": 0.0767
+        },
+        "C": {
+          "integrated_lufs": -14.52,
+          "true_peak_dbtp": -1.0,
+          "loudness_range_lu": 4.03,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 2.6429,
+          "realtime_factor": 0.1746
+        }
+      }
+    },
+    {
+      "id": "biscuit_45_60",
+      "title": "Biscuit \u2014 00:45\u201301:00",
+      "category": "real_soundtrack_excerpt",
+      "source_url": "https://www.thestudio.io/freevideos/",
+      "license": "CC BY 4.0 \u2014 Biscuit by The Studio (thestudio.io)",
+      "duration_sec": 15.069,
+      "versions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "objective_metrics": {
+        "A": {
+          "integrated_lufs": -16.27,
+          "true_peak_dbtp": -1.84,
+          "loudness_range_lu": 4.64,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 2.6577,
+          "realtime_factor": 0.1764
+        },
+        "B": {
+          "integrated_lufs": -15.46,
+          "true_peak_dbtp": -2.67,
+          "loudness_range_lu": 6.36,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 1.1228,
+          "realtime_factor": 0.0745
+        },
+        "C": {
+          "integrated_lufs": -15.89,
+          "true_peak_dbtp": -1.0,
+          "loudness_range_lu": 4.92,
+          "stereo_correlation": 1.0,
+          "clipped_samples": 0,
+          "processing_time_sec": 2.7161,
+          "realtime_factor": 0.1802
+        }
+      }
+    }
+  ]
+}

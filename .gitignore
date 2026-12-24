@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Generated sample audio & exports (regenerable via fixture generator)
+laboratory/sample_audio/*.wav
+laboratory/sample_audio/stems/
+laboratory/evaluation_reports/*.wav
+laboratory/model_benchmarks/weights/
+laboratory/real_audio_clips/
+laboratory/evaluation_reports/real_audio_run/audio/
+laboratory/**/*.mp4
+
+# C++ / CMake / Visual Studio build artifacts
+build/
+build-*/
+out/
+.vs/
+driver/x64/
+driver/**/bin/
+driver/**/*.tlog/
+driver/**/*.res
+*.cat
+*.user
+*.obj
+*.pdb
+*.exe
+*.dll
+*.sys
+
+# OS / IDE
+.DS_Store
+Thumbs.db

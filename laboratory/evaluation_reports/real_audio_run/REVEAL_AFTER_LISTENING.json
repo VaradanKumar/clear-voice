@@ -1,0 +1,36 @@
+{
+  "clips": [
+    {
+      "id": "biscuit_00_15",
+      "label_to_variant": {
+        "A": "dialogue_boost",
+        "B": "smart_balance",
+        "C": "bypass"
+      }
+    },
+    {
+      "id": "biscuit_15_30",
+      "label_to_variant": {
+        "A": "smart_balance",
+        "B": "dialogue_boost",
+        "C": "bypass"
+      }
+    },
+    {
+      "id": "biscuit_30_45",
+      "label_to_variant": {
+        "A": "smart_balance",
+        "B": "bypass",
+        "C": "dialogue_boost"
+      }
+    },
+    {
+      "id": "biscuit_45_60",
+      "label_to_variant": {
+        "A": "smart_balance",
+        "B": "bypass",
+        "C": "dialogue_boost"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "status": "objective_pass_human_listening_pending",
+  "clip_count": 4,
+  "clipped_samples": 0,
+  "human_ratings_completed": 0,
+  "artifacts": [
+    "The A/B/C package contains no clipping in the recorded objective metrics.",
+    "No machine metric proves dialogue intelligibility or naturalness.",
+    "Human preferred, intelligibility, naturalness, pumping, music damage, and artifact ratings are still required."
+  ],
+  "scorecard": "real_audio_run/listening_scorecard.csv",
+  "comparison_report": "real_audio_run/comparison_report.json",
+  "listener_summary": "real_audio_run/listener_summary.json"
+}

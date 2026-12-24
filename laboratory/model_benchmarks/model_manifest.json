@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "deepfilternet3",
+      "role": "speech-enhancement sidechain; not a three-stem separator",
+      "package": {
+        "name": "deepfilternet-slim",
+        "version": "0.1.0",
+        "source_url": "https://pypi.org/project/deepfilternet-slim/0.1.0/",
+        "package_sha256": "recorded by PyPI provenance for the Windows wheel"
+      },
+      "upstream": {
+        "repository": "https://github.com/Rikorose/DeepFilterNet",
+        "license_commit": "7b14b895fe7fc42cab72b4a4c1e49c982bd6404b",
+        "license": "MIT OR Apache-2.0",
+        "license_scope": "code and model weights"
+      },
+      "asset": {
+        "path": "deepfilternet_slim/_models/DeepFilterNet3_onnx.tar.gz",
+        "bytes": 7983136,
+        "sha256": "c94d91f70911001c946e0fabb4aa9adc37045f45a03b56008cb0c8244cb63616"
+      },
+      "status": "approved_for_laboratory_evaluation_only",
+      "product_gate": "blocked_pending_native_CPU_measurement_and_dataset-level_training_provenance"
+    }
+  ]
+}
