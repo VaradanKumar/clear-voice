@@ -26,7 +26,7 @@ This writes randomized `A.wav`, `B.wav`, and `C.wav` versions for bypass, Smart 
 
 ## Listen and score
 
-Use matched playback volume. In `listening_scorecard.csv`, choose the A/B/C version that is best overall, most intelligible, and most natural. Record pumping, music leakage, speech damage, harshness, and a 0–3 artifact severity score.
+Use matched playback volume and replay versions back-to-back if needed. In `listening_scorecard.csv`, choose the A/B/C version that is best overall, most intelligible, and most natural. Enter `NONE` for any comparison where you hear no clear difference; this is a valid completed judgment. Record pumping, music leakage, speech damage, harshness, and a 0–3 artifact severity score.
 
 ## Reveal and decide
 

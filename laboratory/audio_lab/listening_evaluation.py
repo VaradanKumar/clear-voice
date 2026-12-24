@@ -17,6 +17,7 @@ from .wav_io import read_wav, write_wav
 
 
 _LABELS = ("A", "B", "C", "D", "E", "F")
+_NO_DIFFERENCE = "NONE"
 
 
 def _safe_name(value: str) -> str:
@@ -139,9 +140,10 @@ def create_listening_package(
     }, indent=2), encoding="utf-8")
     (out / "REVEAL_AFTER_LISTENING.json").write_text(json.dumps({"clips": reveal_clips}, indent=2), encoding="utf-8")
     (out / "README.txt").write_text(
-        "Listen to each clip's A.wav/B.wav/C.wav at matched playback volume.\n"
+        "Listen to each clip's A.wav/B.wav/C.wav at matched playback volume; replay them back-to-back if needed.\n"
         "Complete listening_scorecard.csv before opening REVEAL_AFTER_LISTENING.json.\n"
-        "Score intelligibility and naturalness using A/B/C; artifact severity is 0 (none) to 3 (severe).\n",
+        "For preference, intelligibility, or naturalness, enter A/B/C or NONE if you hear no clear difference.\n"
+        "Artifact severity is 0 (none) to 3 (severe); describe any artifacts in the scorecard.\n",
         encoding="utf-8",
     )
     return {"clip_count": len(clips), "output_dir": str(out), "versions_per_clip": len(modes) + 1}
@@ -154,19 +156,25 @@ def summarise_scorecard(scorecard_path: str | Path, reveal_path: str | Path, out
     reveal = json.loads(Path(reveal_path).read_text(encoding="utf-8"))
     mappings = {item["id"]: item["label_to_variant"] for item in reveal["clips"]}
     totals: dict[str, dict[str, int]] = {}
+    no_difference = {"preferred": 0, "intelligibility": 0, "naturalness": 0}
     artifact_total = 0.0
     artifact_count = 0
     completed = 0
     for row in rows:
         mapping = mappings.get(row.get("clip_id", ""), {})
         selected = row.get("preferred_version", "").strip().upper()
-        if selected in mapping:
+        if selected == _NO_DIFFERENCE:
+            no_difference["preferred"] += 1
+            completed += 1
+        elif selected in mapping:
             variant = mapping[selected]
             totals.setdefault(variant, {"preferred": 0, "intelligibility": 0, "naturalness": 0})["preferred"] += 1
             completed += 1
         for field, key in (("intelligibility_version", "intelligibility"), ("naturalness_version", "naturalness")):
             choice = row.get(field, "").strip().upper()
-            if choice in mapping:
+            if choice == _NO_DIFFERENCE:
+                no_difference[key] += 1
+            elif choice in mapping:
                 variant = mapping[choice]
                 totals.setdefault(variant, {"preferred": 0, "intelligibility": 0, "naturalness": 0})[key] += 1
         try:
@@ -179,6 +187,7 @@ def summarise_scorecard(scorecard_path: str | Path, reveal_path: str | Path, out
     payload: dict[str, object] = {
         "completed_preference_ratings": completed,
         "variant_votes": totals,
+        "no_difference_ratings": no_difference,
         "mean_artifact_severity_0_to_3": round(artifact_total / artifact_count, 2) if artifact_count else None,
         "artifact_ratings_count": artifact_count,
     }

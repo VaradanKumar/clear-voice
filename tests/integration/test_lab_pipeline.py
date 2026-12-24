@@ -67,3 +67,29 @@ def test_real_audio_listening_package_and_summary(tmp_path: Path) -> None:
     summary = summarise_scorecard(scorecard, package / "REVEAL_AFTER_LISTENING.json", package / "summary.json")
     assert summary["completed_preference_ratings"] == 1
     assert (package / "summary.json").exists()
+
+
+def test_listening_summary_accepts_no_clear_difference(tmp_path: Path) -> None:
+    fixture = generate_fixture("07_quiet_scene")
+    clip = tmp_path / "clip.wav"
+    write_wav(clip, fixture.mix)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text('{"clips": [{"id": "quiet", "wav": "clip.wav"}]}', encoding="utf-8")
+
+    package = tmp_path / "package"
+    create_listening_package(manifest, package, modes=("cinema",), seed=7)
+    scorecard = package / "listening_scorecard.csv"
+    rows = scorecard.read_text(encoding="utf-8").splitlines()
+    scorecard.write_text(
+        rows[0] + "\nlistener,quiet,unclassified,A/B,NONE,NONE,NONE,0,,,No clear audible difference\n",
+        encoding="utf-8",
+    )
+
+    summary = summarise_scorecard(
+        scorecard, package / "REVEAL_AFTER_LISTENING.json", package / "summary.json"
+    )
+
+    assert summary["completed_preference_ratings"] == 1
+    assert summary["no_difference_ratings"] == {
+        "preferred": 1, "intelligibility": 1, "naturalness": 1
+    }
